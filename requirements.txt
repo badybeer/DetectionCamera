@@ -1,0 +1,6 @@
+mediapipe==0.10.5
+protobuf>=3.11,<4
+opencv-python>=4.10.0
+PyAutoGUI>=0.9.54
+PyGetWindow>=0.0.9
+attrs>=21.0

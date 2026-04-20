@@ -1,0 +1,18 @@
+{
+  "camera_index": 0,
+  "max_num_hands": 1,
+  "min_detection_confidence": 0.7,
+  "min_tracking_confidence": 0.6,
+  "hold_seconds": 0.8,
+  "cooldown_seconds": 1.5,
+  "gesture_profile": {},
+  "gesture_actions": {
+    "thumbs_up": "ide:approve",
+    "thumbs_down": "ide:deny",
+    "open_palm": "switch_window"
+  },
+  "target_window_keywords": [
+    "Visual Studio Code",
+    "Windsurf"
+  ]
+}
