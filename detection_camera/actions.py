@@ -32,10 +32,10 @@ class ActionExecutor:
             return self._switch_between_apps()
 
         if action == "ide:approve":
-            return self._perform_ide_key("enter", "Approved")
+            return self._perform_ide_approve()
 
         if action == "ide:deny":
-            return self._perform_ide_key("esc", "Denied")
+            return self._perform_ide_deny()
 
         if action.startswith("key:"):
             return self._press_key_spec(action.removeprefix("key:"))
@@ -53,6 +53,40 @@ class ActionExecutor:
 
         pyautogui.hotkey(*keys)
         return f"Pressed {'+'.join(keys)}"
+
+    def _perform_ide_approve(self) -> str:
+        """Send approve signal to the active IDE."""
+        focused_window = self._ensure_target_window_focused()
+        if focused_window is None:
+            return "No VS Code or Windsurf window found"
+
+        time.sleep(0.12)
+        
+        # Detect which IDE is active and send appropriate shortcut
+        window_title = focused_window.title.lower()
+        if "windsurf" in window_title:
+            self._press_key_spec("alt+enter")
+            return f"Approved in {focused_window.title} (Alt+Enter)"
+        else:  # VS Code and fallback
+            self._press_key_spec("ctrl+enter")
+            return f"Approved in {focused_window.title} (Ctrl+Enter)"
+
+    def _perform_ide_deny(self) -> str:
+        """Send deny signal to the active IDE."""
+        focused_window = self._ensure_target_window_focused()
+        if focused_window is None:
+            return "No VS Code or Windsurf window found"
+
+        time.sleep(0.12)
+        
+        # Detect which IDE is active and send appropriate shortcut
+        window_title = focused_window.title.lower()
+        if "windsurf" in window_title:
+            self._press_key_spec("ctrl+enter")
+            return f"Denied in {focused_window.title} (Ctrl+Enter)"
+        else:  # VS Code and fallback
+            self._press_key_spec("ctrl+alt+enter")
+            return f"Denied in {focused_window.title} (Ctrl+Alt+Enter)"
 
     def _perform_ide_key(self, key_spec: str, verb: str) -> str:
         focused_window = self._ensure_target_window_focused()
